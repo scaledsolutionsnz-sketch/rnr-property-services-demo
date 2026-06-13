@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Feedback | RNR Property Services</title>
+<meta name="description" content="Share your feedback privately with RNR Property Services." />
+<meta name="theme-color" content="#11271c" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f9e57'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Nav -->
+<header class="nav scrolled">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="dot">R</span> RNR Property Services</a>
+    <nav class="nav-links">
+      <a class="navlink" href="index.html#services">Services</a>
+      <a class="navlink" href="index.html#about">About</a>
+      <a class="btn btn-primary" href="tel:+64210536700">021 053 6700</a>
+    </nav>
+  </div>
+</header>
+
+<main class="fb-wrap">
+  <div class="fb-card">
+    <div id="formView">
+      <span class="badge">We want to put it right</span>
+      <h1>Tell us what happened</h1>
+      <p class="fb-sub">Sorry it wasn't up to scratch. Your feedback comes straight to the owner — we'll read it and get back to you.</p>
+      <form id="fbForm" action="https://formsubmit.co/rnrpropservices@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Private feedback — RNR Property Services" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="Name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="Email" placeholder="you@email.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <input type="text" id="rating" name="Rating" readonly value="" />
+        </div>
+        <div class="field">
+          <label for="feedback">What could we have done better?</label>
+          <textarea id="feedback" name="Feedback" placeholder="Tell us what went wrong and how we can make it right." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send feedback
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+        </button>
+        <p class="form-note">This goes privately to RNR Property Services — it won't be posted publicly.</p>
+      </form>
+    </div>
+
+    <div class="fb-success" id="successView">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Thanks — we've got it</h2>
+      <p>Your feedback has been sent through to the team. We'll be in touch to make things right.</p>
+      <a href="index.html" class="btn btn-dark" style="margin-top:24px">Back to home</a>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  // Pre-fill rating from ?rating=
+  var params = new URLSearchParams(window.location.search);
+  var r = parseInt(params.get("rating"), 10);
+  var ratingInput = document.getElementById("rating");
+  if (r >= 1 && r <= 5){
+    ratingInput.value = r + " out of 5 ★";
+  } else {
+    ratingInput.value = "Not rated";
+  }
+
+  // AJAX submit to FormSubmit so we can show an in-page success state
+  var form = document.getElementById("fbForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch("https://formsubmit.co/ajax/rnrpropservices@gmail.com", {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        Name: form.Name.value,
+        Email: form.Email.value,
+        Rating: form.Rating.value,
+        Feedback: form.Feedback.value,
+        _subject: "Private feedback — RNR Property Services"
+      })
+    }).then(function(){
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("successView").style.display = "block";
+    }).catch(function(){
+      // Fallback: submit the form normally
+      form.submit();
+    });
+  });
+})();
+</script>
+</body>
+</html>
