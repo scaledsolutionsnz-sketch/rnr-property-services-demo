@@ -4,73 +4,80 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Leave a Review | RNR Property Services</title>
-<meta name="description" content="Leave a review for RNR Property Services — Christchurch property maintenance." />
-<meta name="theme-color" content="#11271c" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f9e57'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+<meta name="description" content="Share your experience with RNR Property Services, Christchurch." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f3528'/%3E%3Ctext x='50' y='67' font-family='Georgia,serif' font-size='46' font-weight='700' fill='%23cfe0c9' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--green:#2f6b46;--green-deep:#1f3528;--green-soft:#e7efe6;--bone:#f4f1ea;--ink:#1c211d;--muted:#5b6660;--line:#dcd6c8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--green-deep);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+  h1,h2,h3{font-family:'Bitter',Georgia,serif;font-weight:600;line-height:1.15}
+  a{color:inherit}
+  .card{background:var(--bone);border-radius:18px;max-width:560px;width:100%;padding:46px 40px;text-align:center;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+  .mark{width:52px;height:52px;border-radius:14px;background:var(--green-deep);color:var(--green-soft);display:grid;place-items:center;font-family:'Bitter',serif;font-weight:700;font-size:1.4rem;margin:0 auto 22px}
+  .eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:12px}
+  h1{font-size:1.9rem;margin-bottom:12px}
+  p.intro{color:var(--muted);margin-bottom:28px}
+  .stars{display:flex;gap:10px;justify-content:center;margin-bottom:30px}
+  .stars button{font-size:2.4rem;background:none;border:none;cursor:pointer;color:#d8d2c4;transition:.15s;line-height:1}
+  .stars button:hover,.stars button.lit{color:#d9a93b;transform:scale(1.1)}
+  .panel{display:none;margin-top:8px}
+  .panel.show{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.97rem;padding:14px 28px;border-radius:999px;cursor:pointer;border:none;background:var(--green);color:#fff;text-decoration:none;transition:.2s}
+  .btn:hover{background:#27583a;transform:translateY(-2px)}
+  textarea{width:100%;min-height:120px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:.95rem;background:#fff;margin-bottom:16px;resize:vertical}
+  .small{font-size:.85rem;color:var(--muted);margin-top:20px}
+  .back{display:inline-block;margin-top:24px;font-size:.9rem;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--ink)}
+</style>
 </head>
 <body>
-
-<!-- Nav -->
-<header class="nav scrolled">
-  <div class="container nav-inner">
-    <a href="index.html" class="brand"><span class="dot">R</span> RNR Property Services</a>
-    <nav class="nav-links">
-      <a class="navlink" href="index.html#services">Services</a>
-      <a class="navlink" href="index.html#about">About</a>
-      <a class="navlink" href="index.html#reviews">Reviews</a>
-      <a class="btn btn-primary" href="tel:+64210536700">021 053 6700</a>
-    </nav>
-  </div>
-</header>
-
-<main class="review-wrap">
-  <div class="review-card">
-    <span class="badge">RNR Property Services</span>
+  <div class="card">
+    <div class="mark">R</div>
+    <div class="eyebrow">RNR Property Services</div>
     <h1>How did we do?</h1>
-    <p class="r-sub">Tap a star to leave your feedback. We read every one.</p>
-    <div class="star-pick" id="starPick">
-      <button data-v="1" aria-label="1 star">&#9733;</button>
-      <button data-v="2" aria-label="2 stars">&#9733;</button>
-      <button data-v="3" aria-label="3 stars">&#9733;</button>
-      <button data-v="4" aria-label="4 stars">&#9733;</button>
-      <button data-v="5" aria-label="5 stars">&#9733;</button>
+    <p class="intro">Your feedback helps us keep our standard up — and helps other Christchurch locals find us.</p>
+
+    <div class="stars" id="stars">
+      <button data-v="1" aria-label="1 star">★</button>
+      <button data-v="2" aria-label="2 stars">★</button>
+      <button data-v="3" aria-label="3 stars">★</button>
+      <button data-v="4" aria-label="4 stars">★</button>
+      <button data-v="5" aria-label="5 stars">★</button>
     </div>
-    <p class="star-hint" id="hint">&nbsp;</p>
-    <a href="index.html" class="back-home">← Back to home</a>
+
+    <div class="panel" id="happy">
+      <h2 style="font-size:1.3rem;margin-bottom:10px">Thanks — that means a lot!</h2>
+      <p class="intro">Would you mind sharing it on Google? It only takes a moment.</p>
+      <a class="btn" href="https://www.google.com/search?q=RNR+Property+Services+Christchurch" target="_blank" rel="noopener">Leave a Google review</a>
+    </div>
+
+    <div class="panel" id="unhappy">
+      <h2 style="font-size:1.3rem;margin-bottom:10px">Sorry we missed the mark.</h2>
+      <p class="intro">Tell us what went wrong and we'll make it right. This comes straight to the owner.</p>
+      <form action="https://formsubmit.co/hello@rnrpropertyservices.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="Private feedback — RNR Property Services" />
+        <textarea name="feedback" placeholder="What could we have done better?" required></textarea>
+        <button class="btn" type="submit">Send feedback privately</button>
+      </form>
+    </div>
+
+    <a class="back" href="index.html">← Back to site</a>
   </div>
-</main>
 
 <script>
-(function(){
-  // 4-5 stars → Google review; 1-3 stars → private feedback form
-  var GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER";
-  var stars = document.querySelectorAll("#starPick button");
-  var hint = document.getElementById("hint");
-  stars.forEach(function(btn){
-    btn.addEventListener("mouseenter", function(){
-      var v = +btn.dataset.v;
-      stars.forEach(function(s){ s.classList.toggle("lit", +s.dataset.v <= v); });
-    });
-    btn.addEventListener("mouseleave", function(){
-      stars.forEach(function(s){ s.classList.remove("lit"); });
-    });
-    btn.addEventListener("click", function(){
-      var v = +btn.dataset.v;
-      stars.forEach(function(s){ s.classList.toggle("lit", +s.dataset.v <= v); });
-      if (v >= 4){
-        hint.textContent = "Thanks! Sending you to Google…";
-        setTimeout(function(){ window.location.href = GOOGLE_REVIEW_URL; }, 600);
-      } else {
-        hint.textContent = "Thanks for the honest feedback — let's make it right.";
-        setTimeout(function(){ window.location.href = "private.html?rating=" + v; }, 500);
-      }
+  var stars = document.querySelectorAll('#stars button');
+  stars.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = +b.dataset.v;
+      stars.forEach(function(s){ s.classList.toggle('lit', +s.dataset.v <= v); });
+      document.getElementById('happy').classList.toggle('show', v>=4);
+      document.getElementById('unhappy').classList.toggle('show', v<4);
     });
   });
-})();
 </script>
 </body>
 </html>

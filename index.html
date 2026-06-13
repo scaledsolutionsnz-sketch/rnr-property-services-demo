@@ -3,388 +3,532 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RNR Property Services | Property Maintenance, Christchurch</title>
-<meta name="description" content="RNR Property Services keeps Christchurch lawns, gardens and grounds tidy — lawn care, hedge trimming, water blasting and general property maintenance. Free quotes." />
-<meta name="theme-color" content="#11271c" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f9e57'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+<title>RNR Property Services | Property Maintenance &amp; Grounds Care, Christchurch</title>
+<meta name="description" content="RNR Property Services — lawns, gardens, hedges, water blasting, gutters and general property maintenance across Christchurch. Free, clear quotes. Reliable local crew that leaves it tidy." />
+<meta name="theme-color" content="#1f3528" />
+
 <!-- Open Graph -->
-<meta property="og:title" content="RNR Property Services | Property Maintenance, Christchurch" />
-<meta property="og:description" content="Reliable lawn, garden and property maintenance across Christchurch. Tidy work, fair quotes, locally owned." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=70" />
+<meta property="og:title" content="RNR Property Services | Property Maintenance &amp; Grounds Care, Christchurch" />
+<meta property="og:description" content="Lawns, gardens, water blasting and the odd-job list — sorted by a local Christchurch crew that turns up and leaves it tidy." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1200&q=70&auto=format&fit=crop" />
+<meta property="og:locale" content="en_NZ" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f3528'/%3E%3Ctext x='50' y='67' font-family='Georgia,serif' font-size='46' font-weight='700' fill='%23cfe0c9' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --green:#2f6b46;
+    --green-deep:#1f3528;
+    --green-soft:#e7efe6;
+    --bone:#f4f1ea;
+    --bone-2:#ece7dc;
+    --ink:#1c211d;
+    --muted:#5b6660;
+    --line:#dcd6c8;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 18px 40px -22px rgba(31,53,40,.45);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bone);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Bitter',Georgia,serif;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:600;color:var(--green);margin-bottom:14px;display:inline-block;
+  }
+  section{padding:92px 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.97rem;
+    padding:14px 26px;border-radius:999px;cursor:pointer;transition:.2s ease;
+    border:1.5px solid transparent;white-space:nowrap;
+  }
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:#27583a;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-dark{background:var(--green-deep);color:#fff}
+  .btn-dark:hover{background:#16271d;transform:translateY(-2px)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;background:rgba(244,241,234,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Bitter',serif;font-weight:700;font-size:1.22rem}
+  .brand .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--green-deep);color:var(--green-soft);
+    display:grid;place-items:center;font-size:1.05rem;letter-spacing:.02em;
+  }
+  .brand small{display:block;font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:.93rem;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:16px}
+  .nav-phone{font-weight:600;font-size:.95rem;color:var(--green-deep)}
+  @media(max-width:860px){.nav-links{display:none}.nav-phone{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;background:var(--green-deep);overflow:hidden}
+  .hero-slides{position:absolute;inset:0;z-index:0}
+  .hero-slides .slide{
+    position:absolute;inset:0;background-size:cover;background-position:center;
+    opacity:0;transition:opacity 1.6s ease-in-out;
+    filter:saturate(.78) contrast(1.05) brightness(.92);
+  }
+  .hero-slides .slide.active{opacity:1}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(105deg,rgba(31,53,40,.82) 0%,rgba(31,53,40,.62) 48%,rgba(31,53,40,.40) 100%);
+  }
+  .hero-content{position:relative;z-index:2;color:#fff;padding:120px 0;max-width:760px}
+  .hero .eyebrow{color:#bcd6c4}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4rem);color:#fff;margin-bottom:22px}
+  .hero p.lead{font-size:1.18rem;color:#e3eadf;max-width:560px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{margin-top:38px;display:flex;gap:28px;flex-wrap:wrap;color:#cdd9cf;font-size:.9rem}
+  .hero-meta span{display:flex;align-items:center;gap:8px}
+  .hero-meta svg{stroke:#9fc4ac}
+
+  /* ---------- TRUST STRIP ---------- */
+  section.trust{padding:0;background:var(--white);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-top:38px;padding-bottom:38px}
+  .trust-item{display:flex;gap:15px;align-items:flex-start}
+  .trust-item .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center}
+  .trust-item .ic svg{stroke:var(--green);fill:none}
+  .trust-item h4{font-size:1.02rem;margin-bottom:3px}
+  .trust-item p{font-size:.9rem;color:var(--muted);line-height:1.5}
+  @media(max-width:760px){.trust .wrap{grid-template-columns:1fr;gap:22px}}
+
+  /* ---------- SECTION HEAD ---------- */
+  .sec-head{max-width:620px;margin-bottom:54px}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+  .sec-head.center{text-align:center;margin-left:auto;margin-right:auto}
+  .sec-head.center p{margin-left:auto;margin-right:auto}
+
+  /* ---------- SERVICES ---------- */
+  .grid-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;transition:.22s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8c0ad}
+  .card .ic{width:50px;height:50px;border-radius:13px;background:var(--green-deep);display:grid;place-items:center;margin-bottom:20px}
+  .card .ic svg{stroke:#cfe0c9;fill:none}
+  .card h3{font-size:1.18rem;margin-bottom:10px}
+  .card p{font-size:.94rem;color:var(--muted)}
+  @media(max-width:880px){.grid-svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid-svc{grid-template-columns:1fr}}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bone-2)}
+  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+  .about-img{position:relative}
+  .about-img img{
+    width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);
+    filter:saturate(.78) contrast(1.05) brightness(.95);
+  }
+  .about-img .tag{
+    position:absolute;top:-14px;left:-14px;background:var(--green);color:#fff;
+    font-size:.78rem;font-weight:600;letter-spacing:.04em;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);
+  }
+  .checklist{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-size:.99rem}
+  .checklist .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin-top:2px}
+  .checklist .tick svg{stroke:var(--green);fill:none}
+  @media(max-width:840px){.about-grid{grid-template-columns:1fr;gap:34px}}
+
+  /* ---------- CREW ---------- */
+  .crew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .crew-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:32px 26px;text-align:center}
+  .avatar{
+    width:78px;height:78px;border-radius:50%;margin:0 auto 18px;background:var(--green-deep);
+    display:grid;place-items:center;color:#cfe0c9;font-family:'Bitter',serif;font-weight:700;font-size:1.5rem;
+    border:3px solid var(--green);
+  }
+  .crew-card h3{font-size:1.12rem}
+  .crew-card .role-sub{color:var(--green);font-size:.82rem;font-weight:600;letter-spacing:.04em;margin:4px 0 12px}
+  .crew-card p{font-size:.9rem;color:var(--muted)}
+  .badge{display:inline-block;background:var(--green-soft);color:var(--green);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:16px}
+  @media(max-width:860px){.crew-grid{grid-template-columns:1fr}}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--bone-2)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .rev-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .stars{color:#d9a93b;font-size:1rem;letter-spacing:2px;margin-bottom:14px}
+  .rev-card p{font-size:.97rem;color:#39423c;margin-bottom:18px}
+  .rev-who{font-weight:600;font-size:.92rem}
+  .rev-who span{display:block;color:var(--muted);font-weight:400;font-size:.84rem}
+  @media(max-width:880px){.rev-grid{grid-template-columns:1fr}}
+
+  /* ---------- REVIEW FUNNEL BANNER ---------- */
+  .funnel{background:var(--green-deep);color:#fff;text-align:center}
+  .funnel .stars{justify-content:center;font-size:1.5rem;letter-spacing:5px;margin-bottom:18px}
+  .funnel h2{font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:14px}
+  .funnel p{color:#cdd9cf;max-width:520px;margin:0 auto 26px}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--green-deep);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px}
+  .contact-info .eyebrow{color:#bcd6c4}
+  .contact-info h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  .contact-info>p{color:#cdd9cf;margin:16px 0 30px;max-width:420px}
+  .info-row{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .info-row .ic{flex:none;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+  .info-row .ic svg{stroke:#9fc4ac;fill:none}
+  .info-row .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#9fb3a4}
+  .info-row .val{font-weight:600;font-size:1.05rem}
+  .form{background:var(--white);border-radius:var(--radius);padding:32px;color:var(--ink)}
+  .form h3{font-size:1.25rem;margin-bottom:6px}
+  .form .sub{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px}
+  .field input,.field textarea,.field select{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:.95rem;background:var(--bone);transition:.18s;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--green);background:#fff}
+  .field textarea{min-height:108px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form button{width:100%;justify-content:center;margin-top:6px}
+  @media(max-width:840px){.contact-grid{grid-template-columns:1fr;gap:36px}.two{grid-template-columns:1fr}}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#15241b;color:#bcc8bf;padding:54px 0 30px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand{max-width:320px}
+  .foot-brand .brand{color:#fff;margin-bottom:12px}
+  .foot-brand .mark{background:var(--green);color:#fff}
+  .foot-brand p{font-size:.9rem;color:#9fb0a4}
+  .foot-col h4{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-family:'Instrument Sans',sans-serif}
+  .foot-col a{display:block;font-size:.92rem;color:#9fb0a4;margin-bottom:9px}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.84rem;color:#7e8f83}
+</style>
 </head>
 <body>
 
-<!-- Intro overlay -->
-<div id="intro" aria-hidden="true">
-  <div style="text-align:center">
-    <div class="intro-mark">RNR <span>Property Services</span></div>
-    <div class="intro-rule"></div>
-  </div>
-</div>
-
-<!-- Nav -->
+<!-- NAV -->
 <header class="nav">
-  <div class="container nav-inner">
-    <a href="index.html" class="brand"><span class="dot">R</span> RNR Property Services</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark">R</span>
+      <span>RNR Property Services<small>Christchurch</small></span>
+    </a>
     <nav class="nav-links">
-      <a class="navlink" href="#services">Services</a>
-      <a class="navlink" href="#about">About</a>
-      <a class="navlink" href="#crew">Our Crew</a>
-      <a class="navlink" href="#reviews">Reviews</a>
-      <a class="btn btn-primary nav-phone" href="tel:+64210536700">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        021 053 6700
-      </a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#crew">The Crew</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+64210536700">021 0536 700</a>
+      <a class="btn btn-primary" href="#contact">Get a free quote</a>
+    </div>
   </div>
 </header>
 
-<!-- Mobile menu -->
-<div class="mobile-menu">
-  <button class="close" aria-label="Close menu">&times;</button>
-  <a href="#services">Services</a>
-  <a href="#about">About</a>
-  <a href="#crew">Our Crew</a>
-  <a href="#reviews">Reviews</a>
-  <a href="#contact">Get a Quote</a>
-  <a href="tel:+64210536700">021 053 6700</a>
-</div>
-
-<!-- Hero -->
+<!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-slides">
-    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1900&q=70')"></div>
-    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1900&q=70')"></div>
-    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1900&q=70')"></div>
-    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=1900&q=70')"></div>
+  <div class="hero-slides" id="slides">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1900&q=72&auto=format&fit=crop')"></div>
+    <div class="slide" data-src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1900&q=72&auto=format&fit=crop"></div>
+    <div class="slide" data-src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=1900&q=72&auto=format&fit=crop"></div>
+    <div class="slide" data-src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1900&q=72&auto=format&fit=crop"></div>
   </div>
-  <div class="hero-overlay"></div>
-  <div class="container hero-inner">
-    <span class="hero-eyebrow"><span class="pin"></span> Christchurch · Property Maintenance</span>
-    <h1>Lawns, gardens and grounds kept <em>tidy</em> all year round.</h1>
-    <p class="sub">RNR Property Services takes care of the outdoor jobs across Christchurch — mowing, edges, hedges, water blasting and general upkeep — so your property always looks its best without you lifting a finger.</p>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Christchurch &middot; Property Maintenance &amp; Grounds Care</span>
+    <h1>Property maintenance and grounds care across Christchurch.</h1>
+    <p class="lead">Lawns, gardens, water blasting and the odd-job list — sorted by a local crew that turns up when we say we will and leaves the place tidy.</p>
     <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">Get a free quote
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="tel:+64210536700" class="btn btn-ghost">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        021 053 6700
-      </a>
+      <a class="btn btn-primary" href="#contact">Get a free quote</a>
+      <a class="btn btn-ghost" href="tel:+64210536700">Call 021 0536 700</a>
+    </div>
+    <div class="hero-meta">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg> Christchurch &amp; surrounds</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Quotes back within 48 hours</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Free, no-obligation pricing</span>
     </div>
   </div>
-  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
 </section>
 
-<!-- Trust strip -->
+<!-- TRUST STRIP -->
 <section class="trust">
-  <div class="container section" style="padding:48px 0">
-    <div class="trust-grid">
-      <div class="trust-item reveal">
-        <span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <div><h3>Local Christchurch crew</h3><p>Based here and working across the city and surrounding suburbs every week.</p></div>
-      </div>
-      <div class="trust-item reveal d1">
-        <span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <div><h3>We turn up when we say</h3><p>Booked in, on time, and we let you know if anything changes. No chasing required.</p></div>
-      </div>
-      <div class="trust-item reveal d2">
-        <span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <div><h3>Tidy work, clear quotes</h3><p>We leave the site clean, take the clippings, and there are no surprises on the bill.</p></div>
-      </div>
+  <div class="wrap">
+    <div class="trust-item">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <div><h4>Local to Christchurch</h4><p>Based here and working across the city and surrounding suburbs — not a franchise passing through.</p></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+      <div><h4>Free, clear quotes</h4><p>You get a written price up front. No surprises on the invoice and no charging for the walk-around.</p></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 7 9 18l-5-5"/></svg></span>
+      <div><h4>Tidy site, every visit</h4><p>Clippings bagged, gear packed away, the place left how you'd want to find it. Every job.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Services -->
-<section class="section" id="services">
-  <div class="container">
-    <div class="sec-head reveal">
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
       <span class="eyebrow">What we do</span>
-      <h2>Property maintenance, sorted in one call</h2>
-      <p class="lead" style="margin-top:14px">From a one-off section tidy-up to regular scheduled visits — pick what you need and we'll keep it looking after itself.</p>
+      <h2>One crew for the whole property.</h2>
+      <p>Regular upkeep or a one-off tidy-up before the sale or the inspection — here's the work we take on around Christchurch homes and rentals.</p>
     </div>
-    <div class="svc-grid">
-      <article class="svc-card reveal">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M3 21c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M12 3v8"/><path d="M9 6l3-3 3 3"/></svg></span>
-        <h3>Lawn mowing &amp; edges</h3>
-        <p>Regular or one-off mows with crisp edges and clippings removed — front, back and berm.</p>
-        <span class="svc-tag">Weekly · fortnightly · monthly</span>
-      </article>
-      <article class="svc-card reveal d1">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.66 5.66M9 13l-6 6M21 3l-6 6"/><circle cx="6" cy="6" r="3"/></svg></span>
+    <div class="grid-svc">
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 18h18"/><path d="M5 18v-3a3 3 0 0 1 3-3h6"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M14 12V8a2 2 0 0 1 2-2h4"/></svg></span>
+        <h3>Lawn &amp; garden care</h3>
+        <p>Mowing, edging, weeding and bed tidy-ups on a schedule that suits you — weekly, fortnightly or one-off.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22V8"/><path d="M5 12 3 7l5 1 1-5 3 4 3-4 1 5 5-1-2 5"/><path d="M5 12h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/></svg></span>
         <h3>Hedge &amp; tree trimming</h3>
-        <p>Shaping hedges, cutting back overgrowth and pruning shrubs so the garden stays in line.</p>
-        <span class="svc-tag">Shaped &amp; cleared</span>
-      </article>
-      <article class="svc-card reveal d2">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13M10 21v-5h4v5"/></svg></span>
+        <p>Hedges shaped, overgrowth cut back and green waste hauled away. Tidy lines without the rented gear.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18"/><path d="M6 21V10l6-4 6 4v11"/><path d="M10 21v-5h4v5"/><path d="M16 3c0 2-2 2-2 4"/></svg></span>
         <h3>Water blasting</h3>
-        <p>Driveways, paths, patios and fences brought back to life — moss, mould and grime gone.</p>
-        <span class="svc-tag">Exterior cleaning</span>
-      </article>
-      <article class="svc-card reveal">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3>Garden &amp; section tidy-ups</h3>
-        <p>Weeding, mulching, pruning and a full clean-up to reset an overgrown or neglected section.</p>
-        <span class="svc-tag">One-off or seasonal</span>
-      </article>
-      <article class="svc-card reveal d1">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-1 5H4z"/><path d="M5 12v7h14v-7M9 19v-4h6v4"/></svg></span>
-        <h3>Gutter clearing</h3>
-        <p>Leaves and debris cleared so water runs where it should before the wet season hits.</p>
-        <span class="svc-tag">Seasonal check</span>
-      </article>
-      <article class="svc-card reveal d2">
-        <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6 6 2 2 6-6a4 4 0 0 0 5.66-5.66l-2.5 2.5-2-2z"/></svg></span>
-        <h3>Rental &amp; property care</h3>
-        <p>Reliable grounds upkeep for landlords and property managers across a portfolio of properties.</p>
-        <span class="svc-tag">For landlords &amp; managers</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- About -->
-<section class="section section--bone" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-media reveal">
-        <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=70" alt="Neatly maintained green lawn and garden in Christchurch" width="1100" height="825" loading="lazy" />
-        <div class="corner-tag">Christchurch<small>Locally owned &amp; operated</small></div>
+        <p>Driveways, paths, fences and house exteriors brought back to life — grime, moss and lichen lifted off.</p>
       </div>
-      <div class="about-copy reveal d1">
-        <span class="eyebrow">About RNR</span>
-        <h2>Reliable people looking after your property</h2>
-        <p>RNR Property Services is a Christchurch property maintenance team that handles the outdoor jobs most people don't have the time, gear or weekends for. Lawns, gardens, exterior cleaning and the general upkeep that keeps a place looking cared for.</p>
-        <p>We keep it simple: turn up when we say, do a tidy job, and charge a fair price you've agreed up front. Whether it's your own home or a rental you manage, you get the same dependable service every visit.</p>
-        <ul class="checklist">
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Locally owned and operated in Christchurch</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Free, no-obligation quotes before any work starts</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> We leave the site tidy — every single visit</li>
-        </ul>
-        <a href="#contact" class="btn btn-dark">Talk to us about your place
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h18l-1 4H4Z"/><path d="M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 15h6"/></svg></span>
+        <h3>Gutter cleaning</h3>
+        <p>Gutters and downpipes cleared before the next downpour, so the water goes where it should — not down the wall.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21V8l4-3 4 3v13"/><path d="M11 21V11l5-3 5 3v10"/><path d="M3 14h8"/><path d="M11 16h10"/></svg></span>
+        <h3>Fencing &amp; deck repairs</h3>
+        <p>Wobbly palings, broken gates and tired decking sorted — small repairs and refreshes, done properly.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="m15 5 4 4"/><path d="M14.5 5.5 18 2l4 4-3.5 3.5"/><path d="M9 12 2 19l3 3 7-7"/><path d="m9 12 5.5-5.5 3 3L12 15"/></svg></span>
+        <h3>General property maintenance</h3>
+        <p>The handyman list landlords and homeowners never get to — odd jobs, exterior touch-ups and seasonal upkeep.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Crew -->
-<section class="section" id="crew">
-  <div class="container">
-    <div class="sec-head center reveal">
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img">
+      <span class="tag">Christchurch owned &amp; run</span>
+      <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1100&q=72&auto=format&fit=crop" alt="Garden tools and grounds maintenance gear laid out ready for a job" width="1100" height="825" loading="lazy" />
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">About RNR</span>
+      <h2>The reliable local crew for the jobs that pile up.</h2>
+      <p>RNR Property Services keeps Christchurch homes, rentals and small commercial sites looking after themselves. Whether it's a lawn on a regular round or a backlog of outdoor jobs before a sale or inspection, we turn up, get through the list, and leave it tidy.</p>
+      <p>We work straight and quote straight — you'll always know what a job costs before we start, and we'll tell you if something's not worth doing.</p>
+      <ul class="checklist">
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 7 9 18l-5-5"/></svg></span> Locally owned and operated in Christchurch</li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 7 9 18l-5-5"/></svg></span> Free, written quotes — no obligation</li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 7 9 18l-5-5"/></svg></span> Reliable, on-time and easy to deal with</li>
+        <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 7 9 18l-5-5"/></svg></span> Every site left clean when we leave</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section id="crew">
+  <div class="wrap">
+    <div class="sec-head center">
       <span class="badge">Example team</span>
-      <h2 style="margin-top:16px">Meet the crew</h2>
-      <p class="lead" style="margin:14px auto 0">A small, hands-on team — the same familiar faces looking after your property each time.</p>
+      <h2>Meet the crew</h2>
+      <p>Small, hands-on team — the person who quotes the job is the same person doing the work.</p>
     </div>
     <div class="crew-grid">
-      <article class="crew-card reveal">
+      <div class="crew-card">
         <div class="avatar">RN</div>
         <h3>Owner / Operator</h3>
-        <div class="role-sub">Quotes &amp; scheduling</div>
-        <p>Walks the property, gives you a clear quote, and makes sure every job is booked in and done right.</p>
-      </article>
-      <article class="crew-card reveal d1">
-        <div class="avatar">GL</div>
+        <div class="role-sub">Quotes &amp; on the tools</div>
+        <p>Walks every job, sets the price, and runs the crew on site so nothing gets lost in translation.</p>
+      </div>
+      <div class="crew-card">
+        <div class="avatar">PM</div>
         <h3>Grounds &amp; Maintenance Lead</h3>
-        <div class="role-sub">On the tools</div>
-        <p>Runs the day-to-day work on site — mowing, trimming and clean-ups done to the same standard every time.</p>
-      </article>
-      <article class="crew-card reveal d2">
-        <div class="avatar">PC</div>
-        <h3>Property Care Crew</h3>
-        <div class="role-sub">Tidy-ups &amp; cleaning</div>
-        <p>Handles the heavier work — water blasting, gutters and big section resets — and leaves the site spotless.</p>
-      </article>
+        <div class="role-sub">Lawns, gardens &amp; upkeep</div>
+        <p>Keeps the regular rounds running on schedule and makes sure every property gets the same standard each visit.</p>
+      </div>
+      <div class="crew-card">
+        <div class="avatar">EX</div>
+        <h3>Exterior Cleaning</h3>
+        <div class="role-sub">Water blasting &amp; gutters</div>
+        <p>Handles the wash-down and clearing work — driveways, exteriors and gutters done safely and thoroughly.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Reviews -->
-<section class="section section--bone" id="reviews">
-  <div class="container">
-    <div class="sec-head reveal">
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center">
       <span class="badge">Example reviews</span>
-      <h2 style="margin-top:16px">What Christchurch locals say</h2>
-      <p class="lead" style="margin-top:14px">A few example reviews showing the kind of feedback property maintenance customers leave.</p>
+      <h2>What Christchurch customers say</h2>
     </div>
     <div class="rev-grid">
-      <article class="rev-card reveal">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-        </div>
-        <p>"Lawns and edges always look mint and they take the clippings every time. Turn up like clockwork — I never have to chase them."</p>
-        <div class="rev-who"><span class="ra">SM</span><div><strong>Sarah M.</strong><span>Halswell, Christchurch</span></div></div>
-      </article>
-      <article class="rev-card reveal d1">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-        </div>
-        <p>"Water blasted the driveway and paths and it looks like new concrete. Fair price quoted up front and no mess left behind."</p>
-        <div class="rev-who"><span class="ra">DT</span><div><strong>David T.</strong><span>Papanui, Christchurch</span></div></div>
-      </article>
-      <article class="rev-card reveal d2">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-        </div>
-        <p>"We use RNR across our rentals. Easy to deal with, reliable and the tenants never complain about the grounds. Sorted."</p>
-        <div class="rev-who"><span class="ra">RK</span><div><strong>Rachel K.</strong><span>Riccarton, Christchurch</span></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Review funnel banner -->
-<section class="section funnel">
-  <div class="container reveal">
-    <div class="stars">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-    </div>
-    <h2>Happy with our work? Leave us a review</h2>
-    <p>It takes less than a minute and it helps other Christchurch locals find a property team they can rely on.</p>
-    <a href="review.html" class="btn btn-primary">Leave a review
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- Contact -->
-<section class="section contact" id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <span class="eyebrow" style="color:var(--accent)">Get in touch</span>
-        <h2>Get a free quote</h2>
-        <p class="intro">Tell us a bit about your property and what you need done. We'll get back to you with a no-obligation quote.</p>
-        <div class="cinfo-item">
-          <span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <div><div class="lbl">Phone</div><a href="tel:+64210536700">021 053 6700</a></div>
-        </div>
-        <div class="cinfo-item">
-          <span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-          <div><div class="lbl">Email</div><a href="mailto:rnrpropservices@gmail.com">rnrpropservices@gmail.com</a></div>
-        </div>
-        <div class="cinfo-item">
-          <span class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div><div class="lbl">Service area</div><span class="val">Christchurch &amp; surrounding suburbs</span></div>
-        </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"Turned up exactly when they said, blitzed the lawns and the hedge, and you'd never have known a job had happened by the time they left. Booked them on a regular round."</p>
+        <div class="rev-who">Sarah M.<span>Halswell</span></div>
       </div>
-      <div class="form-card reveal d1">
-        <h3>Request a quote</h3>
-        <p class="fc-sub">Fill this in and we'll be in touch — usually the same day.</p>
-        <form action="https://formsubmit.co/rnrpropservices@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New quote request — RNR Property Services website" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-          <div class="field-row">
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="Name" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="Phone" placeholder="021 ..." required />
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="Email" placeholder="you@email.com" required />
-            </div>
-            <div class="field">
-              <label for="suburb">Suburb</label>
-              <input type="text" id="suburb" name="Suburb" placeholder="e.g. Halswell" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="service">What do you need?</label>
-            <select id="service" name="Service needed">
-              <option value="" disabled selected>Choose a service</option>
-              <option>Lawn mowing &amp; edges</option>
-              <option>Hedge &amp; tree trimming</option>
-              <option>Water blasting</option>
-              <option>Garden / section tidy-up</option>
-              <option>Gutter clearing</option>
-              <option>Regular property maintenance</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Tell us about the job</label>
-            <textarea id="message" name="Job details" placeholder="Roughly the size of the section, how often you'd like us, and anything specific you need done."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Send my request
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
-          </button>
-          <p class="form-note">No spam — your details only come to RNR Property Services.</p>
-        </form>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"Got the place sorted before we listed — water blasted the drive and tidied the gardens. Quote was clear up front and that's exactly what we paid. Easy to deal with."</p>
+        <div class="rev-who">Dave T.<span>Riccarton</span></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"We manage a few rentals and RNR just gets on with the list. Reliable, tidy, and they flag anything that needs doing rather than leaving it. Hard to find these days."</p>
+        <div class="rev-who">Megan W.<span>Cashmere</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <a href="index.html" class="brand"><span class="dot">R</span> RNR Property Services</a>
-        <p>Reliable lawn, garden and property maintenance across Christchurch. Tidy work, fair quotes, the same familiar crew every visit.</p>
+<!-- REVIEW FUNNEL BANNER -->
+<section class="funnel">
+  <div class="wrap">
+    <div class="stars">★★★★★</div>
+    <h2>Happy with our work?</h2>
+    <p>A quick review helps other Christchurch homeowners find a crew they can rely on. It only takes a minute.</p>
+    <a class="btn btn-primary" href="review.html">Leave us a review</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Tell us about the job.</h2>
+      <p>Send through the details and we'll get a free, no-obligation quote back to you — usually within 48 hours.</p>
+      <div class="info-row">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+        <div><div class="lbl">Phone</div><a class="val" href="tel:+64210536700">021 0536 700</a></div>
       </div>
-      <div>
+      <div class="info-row">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <div><div class="lbl">Email</div><a class="val" href="mailto:hello@rnrpropertyservices.co.nz">hello@rnrpropertyservices.co.nz</a></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><div class="lbl">Service area</div><div class="val">Christchurch &amp; surrounding suburbs</div></div>
+      </div>
+    </div>
+
+    <form class="form" action="https://formsubmit.co/hello@rnrpropertyservices.co.nz" method="POST">
+      <h3>Request a free quote</h3>
+      <p class="sub">No obligation — just tell us what needs doing.</p>
+      <input type="hidden" name="_subject" value="New quote request — RNR Property Services" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" />
+      <div class="two">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required placeholder="Your name" /></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="021 …" /></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.co.nz" /></div>
+        <div class="field"><label for="suburb">Suburb</label><input id="suburb" name="suburb" type="text" placeholder="e.g. Halswell" /></div>
+      </div>
+      <div class="field">
+        <label for="service">What do you need?</label>
+        <select id="service" name="service">
+          <option>Lawn &amp; garden care</option>
+          <option>Hedge &amp; tree trimming</option>
+          <option>Water blasting</option>
+          <option>Gutter cleaning</option>
+          <option>Fencing &amp; deck repairs</option>
+          <option>General property maintenance</option>
+          <option>A mix / not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">Tell us about the job</label><textarea id="msg" name="message" placeholder="What needs doing, and roughly how big is the property?"></textarea></div>
+      <button class="btn btn-dark" type="submit">Send my quote request</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="mark">R</span><span>RNR Property Services</span></a>
+        <p>Property maintenance and grounds care for homes, rentals and small commercial sites across Christchurch.</p>
+      </div>
+      <div class="foot-col">
         <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Lawn mowing &amp; edges</a></li>
-          <li><a href="#services">Hedge &amp; tree trimming</a></li>
-          <li><a href="#services">Water blasting</a></li>
-          <li><a href="#services">Garden tidy-ups</a></li>
-        </ul>
+        <a href="#services">Lawn &amp; garden care</a>
+        <a href="#services">Hedge &amp; tree trimming</a>
+        <a href="#services">Water blasting</a>
+        <a href="#services">Gutter cleaning</a>
       </div>
-      <div>
+      <div class="foot-col">
         <h4>Company</h4>
-        <ul>
-          <li><a href="#about">About us</a></li>
-          <li><a href="#contact">Get a quote</a></li>
-          <li><a href="review.html">Leave a review</a></li>
-          <li><a href="tel:+64210536700">021 053 6700</a></li>
-        </ul>
+        <a href="#about">About</a>
+        <a href="#crew">The crew</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Get a quote</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="review.html">Leave a review</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> RNR Property Services · Christchurch, New Zealand</span>
-      <span>
-        <a href="terms.html">Terms &amp; Conditions</a> &nbsp;·&nbsp;
-        <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-        <a href="review.html">Reviews</a>
-      </span>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> RNR Property Services · Christchurch, New Zealand</span>
+      <span>Phone <a href="tel:+64210536700" style="color:#9fb0a4">021 0536 700</a></span>
     </div>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Rolling hero — lazy-load non-eager slides, crossfade, respect reduced motion
+  (function(){
+    var slides = Array.prototype.slice.call(document.querySelectorAll('#slides .slide'));
+    slides.forEach(function(s){
+      if(s.dataset.src){ var img=new Image(); img.onload=function(){ s.style.backgroundImage="url('"+s.dataset.src+"')"; }; img.src=s.dataset.src; }
+    });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || slides.length<2) return;
+    var i=0;
+    setInterval(function(){
+      slides[i].classList.remove('active');
+      i=(i+1)%slides.length;
+      slides[i].classList.add('active');
+    }, 6000);
+  })();
+</script>
 </body>
 </html>
